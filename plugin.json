@@ -1,0 +1,19 @@
+{
+  "name": "ask-iggy",
+  "displayName": "Ask Iggy",
+  "version": "1.0.0",
+  "description": "Ask Iggy — MarketSizer's GTM intelligence copilot. Say 'Ask Iggy', 'Hey Iggy', or 'Iggy...' to query accounts, vendors, signals, and opportunities.",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Ask Iggy who my best-fit prospects are right now.",
+    "Hey Iggy, what buying or renewal signals are live for my accounts?",
+    "Iggy, summarize my open opportunities and who needs follow-up first."
+  ],
+  "author": {
+    "name": "MarketSizer",
+    "url": "https://marketsizer.io"
+  },
+  "homepage": "https://app.marketsizer.io/connect/claude",
+  "repository": "https://github.com/marketsizer-gtm/ask-iggy-plugin",
+  "license": "MIT"
+}
