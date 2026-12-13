@@ -19,4 +19,4 @@ Connect **Ask Iggy** (powered by [MarketSizer](https://marketsizer.io)) to Googl
 
 ## Support & Setup Guide
 
-See https://app.marketsizer.io/connect/claude for full setup instructions or to request MCP access for your organisation.
+See https://app.marketsizer.io/connect/antigravity for full setup instructions or to request MCP access for your organisation.
