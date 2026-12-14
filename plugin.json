@@ -1,7 +1,7 @@
 {
   "name": "ask-iggy",
   "displayName": "Ask Iggy",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Ask Iggy — MarketSizer's GTM intelligence copilot. Say 'Ask Iggy', 'Hey Iggy', or 'Iggy...' to query accounts, vendors, signals, and opportunities.",
   "logo": "assets/logo.png",
   "suggestedPrompts": [
