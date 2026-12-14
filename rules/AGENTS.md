@@ -29,6 +29,10 @@ Default to just **two** entry-point tools on `ServerName: "ask-iggy_ask-iggy"` i
    - Call a single specialized tool (e.g. `get_prospect_brief`, `enrich_company`, `generate_battle_card`, `get_credit_balance`) only when the user asks for that specific single action or when `query` / `ask_iggy` does not cover it.
    - For paid tools with a `confirm` flag (e.g. `enrich_company`), quote credits first unless the user explicitly confirmed spending credits.
 
+## Presentation with Ask Iggy UI Cards
+- When a UI-enabled Ask Iggy tool (`get_prospect_brief`, `query`, `ask_iggy`, `generate_battle_card`, `fit_check`, `get_best_fit_prospects`, `enrich_company`, `search_companies`, `get_workforce_contacts`, `get_signals`) succeeds, the interactive **Ask Iggy card** already renders the full score, pillars, notes, subscriptions, and table inline.
+- Reply with **only a concise 2–3 sentence BLUF + recommended next step** (opening with any active team relationship if `team_notes` exist). Do **not** repeat the full field-by-field breakdown or markdown tables already visible in the card unless the user explicitly asks for raw text or an export.
+
 ## Scope & Reliability
 - For live company tech stacks, ICP scoring, MarketSizer saved opportunities, battle cards, and prospecting data, prefer `ask-iggy_ask-iggy` over web search.
 - Do not route unrelated software engineering or local codebase questions through `ask-iggy_ask-iggy`.
