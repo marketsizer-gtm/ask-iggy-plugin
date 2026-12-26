@@ -1,0 +1,62 @@
+name: Roadmap from merged PR
+
+# On every merged PR, notify app.marketsizer.io/api/roadmap/from-pr.
+# feat( PRs auto-create a delivered roadmap item; other PRs run AI triage.
+# Spec: ms-internal-docs/architecture/features/ROADMAP_AUTO_POPULATION.md
+
+on:
+  pull_request:
+    types: [closed]
+
+permissions:
+  contents: read
+
+jobs:
+  roadmap:
+    name: roadmap-from-pr
+    if: github.event.pull_request.merged == true && github.event.pull_request.base.ref == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    steps:
+      - name: POST merged PR to /api/roadmap/from-pr
+        env:
+          ROADMAP_PR_SECRET: ${{ secrets.ROADMAP_PR_SECRET }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          PR_URL: ${{ github.event.pull_request.html_url }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          PR_MERGED_AT: ${{ github.event.pull_request.merged_at }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          if [ -z "$ROADMAP_PR_SECRET" ]; then
+            echo "::error::ROADMAP_PR_SECRET is not set - roadmap sync failed."
+            exit 1
+          fi
+
+          PAYLOAD=$(jq -n \
+            --arg repo "$REPO" \
+            --argjson pr_number "$PR_NUMBER" \
+            --arg pr_title "$PR_TITLE" \
+            --arg pr_body "$PR_BODY" \
+            --arg pr_url "$PR_URL" \
+            --arg author "$PR_AUTHOR" \
+            --arg merged_at "$PR_MERGED_AT" \
+            '{repo:$repo, pr_number:$pr_number, pr_title:$pr_title, pr_body:$pr_body, pr_url:$pr_url, author:$author, merged_at:$merged_at}')
+
+          HTTP_OUT=$(curl -sS -w "\n%{http_code}" -X POST \
+            -H "x-roadmap-pr-secret: $ROADMAP_PR_SECRET" \
+            -H "Content-Type: application/json" \
+            --retry 2 --retry-delay 3 --max-time 30 \
+            -d "$PAYLOAD" \
+            https://app.marketsizer.io/api/roadmap/from-pr)
+
+          HTTP_CODE=$(echo "$HTTP_OUT" | tail -n1)
+          BODY=$(echo "$HTTP_OUT" | sed '$d')
+          echo "HTTP $HTTP_CODE"
+          echo "$BODY" | jq . 2>/dev/null || echo "$BODY"
+
+          if [ "$HTTP_CODE" -lt 200 ] || [ "$HTTP_CODE" -ge 300 ]; then
+            echo "::error::roadmap sync returned HTTP $HTTP_CODE"
+            exit 1
+          fi
